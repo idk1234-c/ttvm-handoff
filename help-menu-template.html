@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- TTVM Studios generic Help menu template (built by Fo, Dec 7 2026).
+     Drop the HELP button + gate markup, the CSS, and the script into any game page.
+     Per game you edit ONLY the HELP_DATA object. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{margin:0;background:#0a1020;color:#c6d2ea;font-family:system-ui,sans-serif;}
+  .btn{cursor:pointer;user-select:none;background:rgba(20,30,60,.85);border:1px solid #2a3a5f;
+    border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;color:#e7edf9;}
+  #helpBtn{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));}
+  #helpGate{position:fixed;inset:0;background:rgba(2,4,12,.88);display:none;align-items:center;justify-content:center;z-index:20;}
+  .panel{background:#101a30;border:1px solid #2a3a5f;border-radius:14px;padding:18px 22px;max-width:320px;text-align:center;}
+  .panel h3{margin:0 0 8px;font-size:15px;color:#e7edf9;letter-spacing:1px;}
+  #helpBody{text-align:left;font-size:13px;line-height:1.55;}
+  #helpBody h4{margin:10px 0 2px;font-size:12px;color:#8ea0c0;letter-spacing:1px;}
+  #helpBody ul{margin:0;padding-left:16px;}
+  #helpGate .btn{display:block;margin:14px auto 0;width:110px;padding:9px 0;font-size:13px;}
+</style>
+</head>
+<body>
+  <!-- your game content goes here -->
+  <div id="helpBtn" class="btn">HELP</div>
+  <div id="helpGate"><div class="panel"><h3 id="helpTitle"></h3><div id="helpBody"></div><div id="helpClose" class="btn">CLOSE</div></div></div>
+<script>
+"use strict";
+// ===== EDIT THIS ONE OBJECT PER GAME =====
+var HELP_DATA = {
+  title: "HOW TO PLAY",
+  sections: [
+    { h: "GOAL", items: ["What the player is trying to do."] },
+    { h: "CONTROLS", items: ["Button or key: what it does."] },
+    { h: "TIPS", items: ["A trick that helps.", "What to do when stuck."] }
+  ]
+};
+// ===== nothing below needs editing =====
+var helpBtn = document.getElementById("helpBtn"), helpGate = document.getElementById("helpGate"),
+    helpTitle = document.getElementById("helpTitle"), helpBody = document.getElementById("helpBody"),
+    helpClose = document.getElementById("helpClose");
+function helpRender() {
+  helpTitle.textContent = HELP_DATA.title;
+  var html = "";
+  for (var i = 0; i < HELP_DATA.sections.length; i++) {
+    var sec = HELP_DATA.sections[i];
+    html += "<h4>" + sec.h + "</h4><ul>";
+    for (var j = 0; j < sec.items.length; j++) html += "<li>" + sec.items[j] + "</li>";
+    html += "</ul>";
+  }
+  helpBody.innerHTML = html;
+}
+helpBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); helpRender(); helpGate.style.display = "flex"; });
+helpClose.addEventListener("pointerdown", function (e) { e.stopPropagation(); helpGate.style.display = "none"; });
+</script>
+</body>
+</html>
